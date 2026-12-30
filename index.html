@@ -222,11 +222,16 @@
     /* ── Hero met zwart-wit foto over de volle breedte (sinds 30-12-2026) ── */
     .hero--photo { background: #0b1f36; }
     .hero--photo::before { display: none; }
-    .hero-bg { position: absolute; inset: 0; z-index: 0; overflow: hidden; }
-    .hero-bg img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 62% 40%; }
-    .hero-bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(11,31,54,.88) 0%, rgba(11,31,54,.78) 100%); }
+    /* Telefoon en tablet (sinds 30-12-2026): foto als heldere strook ónder de tekst, over de volle breedte.
+       Eerst lag hij achter de tekst onder een donkere laag; dan vielen de gezichten weg achter de kop. */
+    .hero--photo { display: flex; flex-direction: column; }
+    .hero--photo > .relative { order: 1; width: 100%; }
+    .hero-bg { position: relative; order: 2; z-index: 0; overflow: hidden; height: clamp(230px, 62vw, 420px); margin: 32px -24px -64px; }
+    .hero-bg img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 80%; }
+    .hero-bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, #0b1f36 0%, rgba(11,31,54,.55) 22%, rgba(11,31,54,.12) 50%, rgba(11,31,54,.12) 100%); }
     @media (min-width: 1024px) {
-      .hero--photo { padding-top: 112px; padding-bottom: 124px; }
+      .hero--photo { display: block; padding-top: 112px; padding-bottom: 124px; }
+      .hero-bg { position: absolute; inset: 0; height: auto; margin: 0; }
       .hero-bg img { left: auto; width: 56%; object-position: 0% 40%; -webkit-mask-image: linear-gradient(to right, transparent 0, #000 26%); mask-image: linear-gradient(to right, transparent 0, #000 26%); }
       .hero-bg::after { background: linear-gradient(90deg, rgba(11,31,54,.96) 0%, rgba(11,31,54,.9) 40%, rgba(11,31,54,.6) 52%, rgba(11,31,54,.3) 62%, rgba(11,31,54,.22) 100%); }
     }
