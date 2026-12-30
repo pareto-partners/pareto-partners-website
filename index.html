@@ -223,17 +223,17 @@
     /* ── Hero met zwart-wit foto over de volle breedte (sinds 30-12-2026) ── */
     .hero--photo { background: #0b1f36; }
     .hero--photo::before { display: none; }
-    /* Telefoon en tablet (sinds 30-12-2026): foto bovenaan (met lamp), loopt naar onderen uit in navy; de tekst begint over het donkere deel.
-       Eerder: achter de tekst (gezichten weg) en daarna als strook onderaan (voelde los, buiten beeld). */
-    .hero-bg { position: absolute; top: 0; left: 0; right: 0; height: min(80vw, 520px); z-index: 0; overflow: hidden; }
-    .hero-bg img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0%; }
-    .hero-bg::after { content: ""; position: absolute; inset: 0 0 -2px 0; background: linear-gradient(180deg, rgba(11,31,54,.05) 0%, rgba(11,31,54,.12) 40%, rgba(11,31,54,.82) 66%, #0b1f36 86%); }
-    .hero-bg img { -webkit-mask-image: linear-gradient(to bottom, #000 80%, transparent 99%); mask-image: linear-gradient(to bottom, #000 80%, transparent 99%); }
-    .hero.hero--photo { padding-top: calc(min(80vw, 520px) * .6); } /* .hero.hero--photo: wint van Tailwind pt-12 (styles.css laadt later) */
+    /* Telefoon en tablet (sinds 30-12-2026, keuze Rob): foto áchter de tekst, onderin de hero, met een lichte laag.
+       De gezichten vallen onder de knoppen en vinkjes (extra ruimte onderin); bovenaan loopt de foto uit in navy zodat de kop leesbaar blijft.
+       Eerder geprobeerd en afgekeurd: donkere laag over de hele foto (gezichten weg), strook onderaan (los), foto bovenaan. */
+    .hero-bg { position: absolute; left: 0; right: 0; bottom: 0; height: min(100vw, 560px); z-index: 0; overflow: hidden; }
+    .hero-bg img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 55% 30%; -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 30%); mask-image: linear-gradient(to bottom, transparent 0, #000 30%); }
+    .hero-bg::after { content: ""; position: absolute; inset: -2px 0 0 0; background: linear-gradient(180deg, #0b1f36 0%, rgba(11,31,54,.62) 24%, rgba(11,31,54,.3) 50%, rgba(11,31,54,.2) 75%, rgba(11,31,54,.35) 100%); }
+    .hero.hero--photo { padding-bottom: calc(min(100vw, 560px) * .84); } /* .hero.hero--photo: wint van Tailwind pb-16 (styles.css laadt later) */
     .hero--photo .grid { grid-template-columns: minmax(0, 1fr); } /* tekstblok nooit breder dan het scherm */
     @media (max-width: 639px) { .hero-checks { flex-direction: column; } }
     @media (min-width: 1024px) {
-      .hero.hero--photo { padding-top: 80px; }
+      .hero.hero--photo { padding-top: 80px; padding-bottom: 96px; }
       .hero--photo .grid { grid-template-columns: 1.1fr 1fr; }
       .hero-bg { top: 0; bottom: 0; height: auto; }
       .hero-bg img { left: auto; width: 56%; object-position: 0% 40%; -webkit-mask-image: linear-gradient(to right, transparent 0, #000 26%); mask-image: linear-gradient(to right, transparent 0, #000 26%); }
